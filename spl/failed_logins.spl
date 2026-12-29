@@ -1,0 +1,5 @@
+index=windows EventCode=4625
+| eval User=coalesce(TargetUserName, Account_Name, user)
+| eval SourceIP=coalesce(IpAddress, src_ip)
+| stats count by User, SourceIP
+| sort - count

@@ -1,0 +1,6 @@
+index=windows (EventCode=4624 OR EventCode=4625)
+| eval Login_Status=case(
+    EventCode=4624, "Successful",
+    EventCode=4625, "Failed"
+)
+| timechart span=1h count by Login_Status
